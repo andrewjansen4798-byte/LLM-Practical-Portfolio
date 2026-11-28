@@ -1,0 +1,29 @@
+question_id,question,reference_answer,relevant_document,relevant_page,question_type
+Q001,What is the purpose of the main repository README?,It introduces the overall portfolio and explains the repository contents and organisation.,PUSL3205_GitHub_README_Guide.pdf,5,factual
+Q002,How should laboratory activities be documented in the GitHub repository?,Each laboratory activity should be documented separately in its own folder using a README file.,PUSL3205_GitHub_README_Guide.pdf,5,factual
+Q003,What kinds of files should be included in the repository where applicable?,"Relevant code files, Jupyter notebooks, screenshots, outputs and experimental results.",PUSL3205_GitHub_README_Guide.pdf,4,factual
+Q004,What is the purpose of the final reflection file?,The final reflection documents the student's reflection on the learning gained from the laboratory activities.,PUSL3205_GitHub_README_Guide.pdf,4,factual
+Q005,What percentage of the overall module mark does the individual assignment contribute?,The individual assignment contributes 50% of the overall module mark.,PUSL3205 Enchanced Assessment Brief 26-27.pdf,2,factual
+Q006,What is the exact name of the university lecturer responsible for the module?,This information is not available in the evaluated documents.,,,unanswerable
+Q007,What type of file should be placed in the 'screenshots' folder?,"Screenshots showing relevant steps, outputs, results, and evidence.",PUSL3205_GitHub_README_Guide.pdf,4,factual
+Q008,Can students use AI tools to generate test cases for their own code?,"No, students must write, test, and debug their own code independently.",PUSL3205 Enchanced Assessment Brief 26-27.pdf,14,factual
+Q011,What is the typical word count for a strong report on current LLMs?,400-500,PUSL3205 Enchanced Assessment Brief 26-27.pdf,6,factual
+Q013,What should be included in each lab folder?,Add a README.md inside each lab folder.,PUSL3205_GitHub_README_Guide.pdf,5,factual
+Q015,What is the recommended repository for versioning code?,GitHub,PUSL3205 Enchanced Assessment Brief 26-27.pdf,4,factual
+Q016,What is the module name of PUSL3205?,Large Language Models and Generative AI,PUSL3205_GitHub_README_Guide.pdf,2,factual
+Q017,What is the minimum percentage of academic writing and referencing required for a satisfactory grade?,5%,PUSL3205 Enchanced Assessment Brief 26-27.pdf,8,factual
+Q018,What is the purpose of the README guide?,"A practical guide explaining what to include in the main repository README, each laboratory README, supporting folders, and the final reflection.",PUSL3205_GitHub_README_Guide.pdf,1,factual
+Q019,What is the acceptable level of generative AI tool use for Solo Work?,You must not use generative AI tools.,PUSL3205 Enchanced Assessment Brief 26-27.pdf,13,factual
+Q022,"In the assessment criteria, what is the primary criterion used to assess code submissions?",Functionality,PUSL3205 Enchanced Assessment Brief 26-27.pdf,3,factual
+Q023,What is the name of the suggested top-level folder for the GitHub repository?,LLM-Practical-Portfolio/,PUSL3205 Enchanced Assessment Brief 26-27.pdf,10,factual
+Q024,What percentage of the assessment is comprised of an Examination (E1) in this module?,50%,PUSL3205 Enchanced Assessment Brief 26-27.pdf,1,factual
+Q027,Which platform should be used to keep code under version control?,GitHub,PUSL3205 Enchanced Assessment Brief 26-27.pdf,4,paraphrase
+Q028,How many words should the report on current LLMs be?,400-500,PUSL3205 Enchanced Assessment Brief 26-27.pdf,6,paraphrase
+"Q029	",Am I allowed to use generative AI tools for the solo work?,You must not use generative AI tools.,PUSL3205 Enchanced Assessment Brief 26-27.pdf,13,paraphrase
+Q030,Which file must every lab folder contain?,Add a README.md inside each lab folder.,PUSL3205_GitHub_README_Guide.pdf,5,paraphrase
+Q031,Is it acceptable for an AI to write test cases for my own code?,"No, students must write, test, and debug their own code independently",PUSL3205 Enchanced Assessment Brief 26-27.pdf,14,paraphrase
+"Q032	",What are the opening hours of the university library?,Not available in the documents,,,unanswerable
+Q033,How much is the tuition fee per semester?,Not available in the documents,,,unanswerable
+"Q034	",Is on-campus hostel accommodation available for first-year students?,Not available in the documents,,,unanswerable
+"Q035	",Where can students get a parking permit?,Not available in the documents,,,unanswerable
+Q036,Which sports clubs can students join?,Not available in the documents,,,unanswerable

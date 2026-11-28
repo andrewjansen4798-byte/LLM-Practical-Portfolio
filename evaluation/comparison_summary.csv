@@ -1,0 +1,3 @@
+System,Questions,Recall@5,MRR,Answer correctness,Abstention accuracy,Wrongly refused,Retrieval time (s),Total time (s)
+Basic RAG (vector only),28,0.9090909090909091,0.6613636363636363,0.6136363636363636,1.0,7/22,0.5194678571428571,32.106575
+Enhanced RAG (hybrid + rerank),28,1.0,0.7969696969090908,0.6590909090909091,1.0,3/22,2.1938642857142856,37.36514285714286

@@ -1,0 +1,33 @@
+
+What is RAG?
+
+RAG stands for Retrieval-Augmented Generation.
+It is a technique that allows an AI model to retrieve relevant information from external documents before generating an answer.
+
+How does RAG work?
+
+First, documents are loaded into the application.
+Next, the documents are divided into smaller chunks.
+An embedding model converts these chunks into numerical vectors.
+The vectors are stored in a vector database such as ChromaDB.
+
+When a user asks a question, the application converts the question into an embedding and searches for relevant document chunks.
+
+The retrieved information is then provided to a language model, which generates an answer based on the available context.
+
+What is an embedding?
+
+An embedding is a numerical representation of text.
+It helps computers identify semantic similarities between sentences and documents.
+
+What is ChromaDB?
+
+ChromaDB is a vector database used to store embeddings and retrieve relevant information based on similarity.
+
+What is Ollama?
+
+Ollama allows users to run large language models locally on their computers.
+
+What is a language model?
+
+A language model is an AI model that understands and generates human language.
