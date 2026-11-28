@@ -1,0 +1,17 @@
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# ChromaDB database
+chroma_db/
+
+# Environment and secrets
+.env
+.streamlit/secrets.toml
+
+# IDE files
+.vscode/

@@ -19,9 +19,15 @@ COLLECTION_NAME = "university_documents"
 
 EMBEDDING_MODEL = "qwen3-embedding:0.6b"
 
-BM25_TOP_K = 10
-VECTOR_TOP_K = 10
-FINAL_TOP_K = 5
+# Retrieval configuration
+BM25_TOP_K = 20
+VECTOR_TOP_K = 20
+
+# Number of candidates returned by RRF for reranking
+RRF_TOP_K = 10
+
+# Retain this name for compatibility with existing imports
+FINAL_TOP_K = RRF_TOP_K
 
 RRF_K = 60
 
@@ -117,7 +123,7 @@ def bm25_search(
 ):
     """Retrieve chunks using BM25 keyword relevance."""
 
-    if not documents:
+    if not documents or top_k <= 0:
         return []
 
     tokenized_corpus = [
@@ -125,9 +131,16 @@ def bm25_search(
         for document in documents
     ]
 
+    # Ignore documents that contain no searchable tokens
+    if not any(tokenized_corpus):
+        return []
+
     bm25 = BM25Okapi(tokenized_corpus)
 
     tokenized_question = tokenize(question)
+
+    if not tokenized_question:
+        return []
 
     scores = bm25.get_scores(tokenized_question)
 
@@ -139,13 +152,22 @@ def bm25_search(
 
     results = []
 
-    for index in ranked_indices[:top_k]:
+    for index in ranked_indices:
+
+        score = float(scores[index])
+
+        # Match the main application:
+        # do not return zero-relevance BM25 results.
+        if score <= 0:
+            continue
 
         result = documents[index].copy()
-
-        result["bm25_score"] = float(scores[index])
+        result["bm25_score"] = score
 
         results.append(result)
+
+        if len(results) >= top_k:
+            break
 
     return results
 
@@ -164,6 +186,9 @@ def vector_search(
     ChromaDB returns the original IDs, allowing
     RRF to recognise the same chunks found by BM25.
     """
+
+    if top_k <= 0:
+        return []
 
     query_embedding = embeddings.embed_query(question)
 
@@ -209,7 +234,7 @@ def reciprocal_rank_fusion(
     bm25_results,
     vector_results,
     rrf_k=RRF_K,
-    top_k=FINAL_TOP_K
+    top_k=RRF_TOP_K
 ):
     """
     Combine BM25 and vector rankings using RRF.
@@ -217,6 +242,9 @@ def reciprocal_rank_fusion(
     A document appearing in both ranking lists
     receives a contribution from both lists.
     """
+
+    if top_k <= 0:
+        return []
 
     fused_scores = {}
     document_lookup = {}
@@ -283,14 +311,17 @@ def reciprocal_rank_fusion(
 
 def hybrid_retrieve(
     question,
-    top_k=FINAL_TOP_K
+    top_k=RRF_TOP_K
 ):
     """
-    Execute:
+    Execute the complete hybrid retrieval process:
 
-    1. BM25 keyword retrieval
-    2. Vector semantic retrieval
-    3. Reciprocal Rank Fusion
+    1. BM25 keyword retrieval (Top 20)
+    2. Vector semantic retrieval (Top 20)
+    3. Reciprocal Rank Fusion (Top 10 by default)
+
+    The fused results are passed to the Cross-Encoder
+    reranker by the enhanced RAG pipeline.
     """
 
     documents = load_documents()
@@ -303,17 +334,20 @@ def hybrid_retrieve(
             "overlap_count": 0
         }
 
+    # Stage 1: BM25 retrieval
     bm25_results = bm25_search(
         question,
         documents,
         top_k=BM25_TOP_K
     )
 
+    # Stage 2: Vector retrieval
     vector_results = vector_search(
         question,
         top_k=VECTOR_TOP_K
     )
 
+    # Identify documents retrieved by both methods
     bm25_ids = {
         document["id"]
         for document in bm25_results
@@ -324,11 +358,15 @@ def hybrid_retrieve(
         for document in vector_results
     }
 
-    overlap_count = len(bm25_ids.intersection(vector_ids))
+    overlap_count = len(
+        bm25_ids.intersection(vector_ids)
+    )
 
+    # Stage 3: Reciprocal Rank Fusion
     fused_results = reciprocal_rank_fusion(
         bm25_results,
         vector_results,
+        rrf_k=RRF_K,
         top_k=top_k
     )
 
@@ -356,7 +394,7 @@ if __name__ == "__main__":
 
     results = hybrid_retrieve(
         test_question,
-        top_k=FINAL_TOP_K
+        top_k=RRF_TOP_K
     )
 
     print("\nBM25 RESULTS:")

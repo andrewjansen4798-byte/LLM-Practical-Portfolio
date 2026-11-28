@@ -6,11 +6,12 @@ from sentence_transformers import CrossEncoder
 # 1. RERANKER CONFIGURATION
 # ==================================================
 
-# A cross-encoder model that scores question-document pairs.
+# Cross-Encoder model that scores question-document pairs.
 MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
-# Number of documents to return after reranking.
-FINAL_TOP_K = 5
+# Number of documents returned after reranking.
+# This matches the main Streamlit application's configuration.
+FINAL_TOP_K = 4
 
 
 # ==================================================
@@ -40,16 +41,23 @@ def rerank_documents(
     Each document must contain:
         - content
         - metadata
+
+    The input documents are normally the 10 candidates
+    returned by Reciprocal Rank Fusion.
+
+    The output contains the top 4 documents by default.
     """
 
-    if not documents:
+    if not documents or top_k <= 0:
         return []
 
+    # Create question-document pairs for the Cross-Encoder.
     pairs = [
         [question, document["content"]]
         for document in documents
     ]
 
+    # Calculate relevance scores.
     scores = reranker_model.predict(pairs)
 
     scored_documents = []
@@ -62,11 +70,13 @@ def rerank_documents(
 
         scored_documents.append(result)
 
+    # Sort documents from highest to lowest relevance.
     scored_documents.sort(
         key=lambda item: item["reranker_score"],
         reverse=True
     )
 
+    # Return the top 4 documents by default.
     return scored_documents[:top_k]
 
 
@@ -140,5 +150,9 @@ if __name__ == "__main__":
         )
 
         print("-" * 60)
+
+    print("\nInput document count:", len(test_documents))
+    print("Reranked document count:", len(results))
+    print("Configured final Top K:", FINAL_TOP_K)
 
     print("\nReranking test completed.")

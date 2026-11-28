@@ -16,7 +16,11 @@ BASE_DIR = Path(__file__).resolve().parent
 
 LLM_MODEL = "llama3.2"
 
-FINAL_TOP_K = 5
+# Number of candidates returned by RRF.
+RRF_TOP_K = 10
+
+# Number of passages sent to the LLM after reranking.
+FINAL_TOP_K = 4
 
 
 # ==================================================
@@ -47,6 +51,9 @@ respond exactly:
 
 Do not invent facts or information.
 
+Use the supplied source information to support your answer.
+Be clear and concise.
+
 Context:
 {context}
 
@@ -66,11 +73,11 @@ def enhanced_rag_answer(question):
     """
     Complete enhanced RAG workflow:
 
-    1. BM25 keyword retrieval
-    2. Vector semantic retrieval
-    3. Reciprocal Rank Fusion
+    1. BM25 keyword retrieval (Top 20)
+    2. Vector semantic retrieval (Top 20)
+    3. Reciprocal Rank Fusion (Top 10)
     4. Cross-Encoder reranking
-    5. Select final top 5 chunks
+    5. Select final Top 4 passages
     6. Generate answer with Llama 3.2
     """
 
@@ -80,7 +87,7 @@ def enhanced_rag_answer(question):
 
     retrieval_results = hybrid_retrieve(
         question,
-        top_k=20
+        top_k=RRF_TOP_K
     )
 
     bm25_results = retrieval_results["bm25_results"]
@@ -134,6 +141,10 @@ def enhanced_rag_answer(question):
         })
 
     context = "\n\n".join(context_parts)
+
+    # ----------------------------------------------
+    # Handle empty retrieval results
+    # ----------------------------------------------
 
     if not context.strip():
 
