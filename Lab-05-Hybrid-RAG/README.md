@@ -9,7 +9,9 @@ The application uses locally running Large Language Models (LLMs) through Ollama
 - **Basic RAG:** Uses dense vector similarity search to retrieve relevant document chunks.
 - **Enhanced RAG:** Combines BM25 keyword retrieval and dense vector retrieval using Reciprocal Rank Fusion (RRF), followed by Cross-Encoder reranking.
 
-The purpose of the project is to investigate whether hybrid retrieval and reranking improve retrieval performance and answer quality compared with traditional vector-based RAG.
+This project investigates whether hybrid retrieval and reranking improve retrieval performance compared with traditional vector-based RAG.
+
+**Group:** Group 1 – Hybrid Retrieval and Reranking
 
 ## 2. Technologies Used
 
@@ -18,7 +20,7 @@ The purpose of the project is to investigate whether hybrid retrieval and rerank
 | Python | Main programming language |
 | Streamlit | Web application interface |
 | LangChain | RAG pipeline and document processing |
-| Ollama | Local LLM and embedding model execution |
+| Ollama | Local LLM and embedding execution |
 | Llama 3.2 | Answer generation |
 | Qwen3 Embedding 0.6B | Text embedding generation |
 | ChromaDB | Vector database |
@@ -32,26 +34,26 @@ The purpose of the project is to investigate whether hybrid retrieval and rerank
 ## 3. System Requirements
 
 - Windows 10 or Windows 11
-- Python 3.10 or later (a compatible Python version is recommended)
+- Python 3.10 or later, subject to package compatibility
 - Ollama installed and running
 - Internet connection for initial package and model downloads
 - Sufficient RAM and disk space for the selected models
 
 ## 4. Installation and Setup
 
-### Step 1: Clone or Download the Project
+### Step 1: Open the Project
 
-Download the project repository and open the `LAB5_RAG_Application` folder in Visual Studio Code.
+Clone or download the repository and open the `Lab-05-Hybrid-RAG` folder in Visual Studio Code.
+
+All commands below should be executed from this folder.
 
 ### Step 2: Create a Virtual Environment
 
-Open the VS Code terminal and execute:
-
-```bash
+```powershell
 python -m venv venv
 ```
 
-Activate the virtual environment on Windows PowerShell:
+Activate the environment:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -59,36 +61,36 @@ Activate the virtual environment on Windows PowerShell:
 
 ### Step 3: Install Dependencies
 
-Install the required Python packages:
-
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
 ### Step 4: Install and Configure Ollama
 
-Install Ollama from:
+Download Ollama from:
 
 https://ollama.com/
 
 Download the required models:
 
-```bash
+   powershell
 ollama pull llama3.2
 ollama pull qwen3-embedding:0.6b
-```
+
 
 Make sure Ollama is running before starting the application.
 
+The Cross-Encoder model is downloaded by Sentence Transformers when it is first required.
+
 ### Step 5: Run the Application
 
-From the project root directory, execute:
-
-```bash
+   powershell
 streamlit run app.py
-```
 
-The application will open in your default web browser. If it does not open automatically, visit:
+
+The application should open in your default browser.
+
+If it does not open automatically, visit:
 
 http://localhost:8501
 
@@ -129,11 +131,11 @@ Processing flow:
 5. Apply Cross-Encoder reranking.
 6. Select the most relevant document chunks.
 7. Pass the selected context to Llama 3.2.
-8. Generate a grounded answer with source references.
+8. Generate an answer with source references.
 
 ### 5.4 Comparison and Retrieval Inspection
 
-The application also provides:
+The application provides:
 
 - Basic RAG and Enhanced RAG selection.
 - Side-by-side comparison of both retrieval methods.
@@ -145,7 +147,7 @@ The application also provides:
 
 ## 6. Evaluation
 
-The evaluation folder contains the evaluation questions and experimental results used to compare Basic RAG and Enhanced RAG.
+The `evaluation` folder contains the evaluation questions and experimental results used to compare Basic RAG and Enhanced RAG.
 
 The evaluation considers:
 
@@ -163,15 +165,38 @@ The experimental comparison also examines the contribution of individual retriev
 3. Hybrid retrieval with RRF
 4. Hybrid retrieval with RRF and Cross-Encoder reranking
 
-The comparison results and visualisations are generated using the evaluation scripts.
+### Evaluation Commands
 
-## 7. Project Structure
+Run the enhanced evaluation:
 
-```text
-LAB5_RAG_Application/
+   powershell
+python evaluation_enhanced.py
+
+
+Generate the comparison report and visualisation:
+
+   powershell
+python compare_results.py
+
+
+The comparison outputs are saved in the `evaluation` folder.
+
+**Evaluation note:** Answer correctness requires manual assessment against the reference answers. Blank correctness scores should not be interpreted as zero or as completed evaluation results.
+
+## 7. System Architecture
+
+The system architecture is provided in:
+
+`architecture.svg`
+
+It illustrates the document indexing process, dense and keyword indexing, hybrid retrieval, Reciprocal Rank Fusion, Cross-Encoder reranking and answer generation.
+
+## 8. Project Structure
+
+   text
+Lab-05-Hybrid-RAG/
 │
 ├── app.py
-├── app_backup.py
 ├── ingest.py
 ├── rag_pipeline.py
 ├── enhanced_rag_pipeline.py
@@ -180,45 +205,30 @@ LAB5_RAG_Application/
 ├── evaluation.py
 ├── evaluation_enhanced.py
 ├── compare_results.py
-├── draft_questions.py
-├── merge_questions.py
-├── test_embedding.py
 │
+├── architecture.svg
+├── README.md
 ├── requirements.txt
+├── .gitignore
 │
 ├── documents/
 │
 ├── chroma_db/
 │
-├── evaluation/
-│   ├── evaluation_questions.csv
-│   ├── baseline_results.csv
-│   ├── enhanced_results.csv
-│   ├── comparison_summary.csv
-│   ├── comparison_summary.md
-│   └── comparison_chart.png
-│
-└── README.md
-```
+└── evaluation/
+    ├── evaluation_questions.csv
+    ├── baseline_results.csv
+    ├── baseline_results_6q.csv
+    ├── enhanced_results.csv
+    ├── enhanced_results_6q.csv
+    ├── comparison_summary.csv
+    ├── comparison_summary.md
+    └── comparison_chart.png
 
-*Note: The evaluation folder may contain additional datasets and result files. The ChromaDB folder stores the local vector database.*
 
-## 8. Running the Application
+The evaluation folder may contain additional datasets and historical result files.
 
-Ensure that:
-
-- The virtual environment is activated.
-- Ollama is running.
-- The required Ollama models are available.
-- Python dependencies are installed.
-
-Then run:
-
-```bash
-streamlit run app.py
-```
-
-Upload PDF documents through the application and select either Basic RAG or Enhanced RAG to ask questions about the available documents.
+The `chroma_db` folder stores the local vector database. It is generated data and should not normally be committed to GitHub.
 
 ## 9. Group 1 – Hybrid Retrieval and Reranking
 
@@ -226,10 +236,14 @@ This project implements the Group 1 enhancement:
 
 **Hybrid Retrieval and Reranking**
 
-The enhanced architecture combines keyword-based and semantic retrieval to improve the relevance of retrieved document chunks. Reciprocal Rank Fusion combines the rankings, while Cross-Encoder reranking improves the final ordering of retrieved passages.
+The enhanced architecture combines keyword-based and semantic retrieval to improve the relevance of retrieved document chunks.
+
+Reciprocal Rank Fusion combines the rankings, while Cross-Encoder reranking improves the final ordering of retrieved passages.
 
 The performance of the enhanced approach is evaluated against the Basic RAG baseline using the same evaluation questions and experimental metrics.
 
 ## 10. Project Purpose
 
-This project demonstrates the implementation and evaluation of advanced RAG retrieval techniques for a university knowledge assistant. It investigates the benefits and computational trade-offs of hybrid retrieval and reranking compared with traditional dense vector retrieval.
+This project demonstrates the implementation and evaluation of advanced RAG retrieval techniques for a university knowledge assistant.
+
+It investigates the benefits and computational trade-offs of hybrid retrieval and reranking compared with traditional dense vector retrieval.
